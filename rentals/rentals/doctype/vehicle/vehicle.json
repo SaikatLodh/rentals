@@ -2,6 +2,7 @@
  "_comments": "[]",
  "_liked_by": "[]",
  "actions": [],
+ "allow_guest_to_view": 1,
  "autoname": "autoincrement",
  "creation": "2026-05-06 13:13:29.809304",
  "doctype": "DocType",
@@ -12,7 +13,10 @@
   "licence",
   "color",
   "model",
-  "year"
+  "year",
+  "image",
+  "is_published",
+  "route"
  ],
  "fields": [
   {
@@ -52,12 +56,30 @@
    "fieldtype": "Data",
    "label": "Title",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image"
   }
  ],
  "grid_page_length": 50,
+ "has_web_view": 1,
  "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
  "links": [],
- "modified": "2026-05-07 11:27:37.523179",
+ "modified": "2026-05-11 12:52:19.669441",
  "modified_by": "Administrator",
  "module": "Rentals",
  "name": "Vehicle",
@@ -77,6 +99,7 @@
    "write": 1
   }
  ],
+ "route": "cars",
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "show_title_field_in_link": 1,

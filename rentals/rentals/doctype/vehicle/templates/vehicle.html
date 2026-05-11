@@ -1,0 +1,56 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="vehicle-detail-container">
+    <a href="/cars" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back to Fleet
+    </a>
+
+    <div class="vehicle-hero">
+        <div class="vehicle-hero-image-wrapper">
+            {% if image %}
+            <img src="{{ image }}" class="vehicle-hero-image" alt="{{ title }}">
+            {% else %}
+            <div class="vehicle-hero-image" style="display: flex; align-items: center; justify-content: center; background: #e2e8f0; color: #94a3b8; height: 400px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="18" rx="2" ry="2"></rect><circle cx="8" cy="15" r="2"></circle><circle cx="16" cy="15" r="2"></circle><path d="M1 11h22"></path><path d="M17 11V7a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"></path></svg>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="vehicle-hero-content">
+            <div class="vehicle-meta">
+                <span class="meta-pill">{{ make }}</span>
+                <span class="meta-pill" style="background: #f1f5f9; color: #64748b;">{{ year }}</span>
+            </div>
+            <h1>{{ title }}</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 32px;">
+                Experience luxury and performance with the {{ year }} {{ make }} {{ model }}. Perfect for any occasion.
+            </p>
+
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <span class="spec-label">Model</span>
+                    <span class="spec-value">{{ model }}</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">Color</span>
+                    <span class="spec-value">{{ color }}</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">Licence</span>
+                    <span class="spec-value">{{ licence }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Interested in this vehicle?</h2>
+        <p>Book your ride today or contact our team for more information.</p>
+        <a href="#" class="cta-button">Rent This Car Now</a>
+    </div>
+</div>
+{% endblock %}
+
+<!-- this is a sample default web page template -->

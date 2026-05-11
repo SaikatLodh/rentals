@@ -29,7 +29,7 @@ app_license = "mit"
 # app_include_js = "/assets/rentals/js/rentals.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/rentals/css/rentals.css"
+web_include_css = "/assets/rentals/css/vehicle.css"
 # web_include_js = "/assets/rentals/js/rentals.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -44,7 +44,7 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+# doctype_list_js = {"Vehicle": "public/js/vehicle_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 

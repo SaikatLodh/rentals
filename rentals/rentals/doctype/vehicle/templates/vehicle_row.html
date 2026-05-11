@@ -1,0 +1,48 @@
+<div class="vehicle-card">
+    {% if doc.image %}
+    <img src="{{ doc.image }}" class="vehicle-card-image" alt="{{ doc.title }}">
+    {% else %}
+    <div class="vehicle-card-image"
+        style="display: flex; align-items: center; justify-content: center; background: #e2e8f0; color: #94a3b8;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="22" height="18" rx="2" ry="2"></rect>
+            <circle cx="8" cy="15" r="2"></circle>
+            <circle cx="16" cy="15" r="2"></circle>
+            <path d="M1 11h22"></path>
+            <path d="M17 11V7a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"></path>
+        </svg>
+    </div>
+    {% endif %}
+
+    <div class="vehicle-card-content">
+        <div class="vehicle-card-badge badge-indigo">{{ doc.make }}</div>
+        <a href="{{ doc.route }}" class="vehicle-card-title">{{ doc.title or doc.name }}</a>
+
+        <div class="vehicle-card-specs">
+            <div class="spec-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>{{ doc.year }}</span>
+            </div>
+            <div class="spec-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <span>{{ doc.color }}</span>
+            </div>
+        </div>
+
+        <div class="vehicle-card-actions">
+            <a href="{{ doc.route }}" class="vehicle-card-action secondary">Details</a>
+            <a href="/order-a-ride/new?vehical={{ doc.name }}&customer_name={{ frappe.session.user or '' }}"
+                class="vehicle-card-action">Book Ride</a>
+        </div>
+    </div>
+</div>
