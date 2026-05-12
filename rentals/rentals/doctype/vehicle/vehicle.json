@@ -1,6 +1,4 @@
 {
- "_comments": "[]",
- "_liked_by": "[]",
  "actions": [],
  "allow_guest_to_view": 1,
  "autoname": "autoincrement",
@@ -16,7 +14,10 @@
   "year",
   "image",
   "is_published",
-  "route"
+  "route",
+  "insurance_data",
+  "status",
+  "condition"
  ],
  "fields": [
   {
@@ -72,6 +73,24 @@
    "fieldname": "image",
    "fieldtype": "Attach Image",
    "label": "Image"
+  },
+  {
+   "fieldname": "insurance_data",
+   "fieldtype": "Date",
+   "label": "Insurance Data",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nOut Of Service\nSold\nCrushed"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Rating",
+   "label": "Condition"
   }
  ],
  "grid_page_length": 50,
@@ -79,7 +98,7 @@
  "index_web_pages_for_search": 1,
  "is_published_field": "is_published",
  "links": [],
- "modified": "2026-05-11 12:52:19.669441",
+ "modified": "2026-05-12 14:43:44.530953",
  "modified_by": "Administrator",
  "module": "Rentals",
  "name": "Vehicle",
