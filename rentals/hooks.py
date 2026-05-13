@@ -247,3 +247,19 @@ web_include_css = "/assets/rentals/css/vehicle.css"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+fixtures = [
+    {
+        "dt": "Print Format",
+        "filters": [
+            {
+                "module": "Rentals",
+            }
+        ]
+    }
+]
+
+# user@rentocart-Latitude-5490:~/frappe-bench$ bench export-fixtures
+# # 1. Open the console
+# bench --site saikat.local console
+# # 2. Once inside the console (indicated by In [1]:), run:
+# frappe.db.get_list("Vehicle", pluck="title")

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+</head>
+<style>
+    .print-format {
+        font-family: 'Inter', sans-serif;
+        color: #333;
+        max-width: 1200px;
+        margin: auto;
+        padding:20px !important;
+
+    }
+
+    /* Header Section */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 50px;
+    }
+
+    .company-logo img {
+        max-height: 70px;
+        margin-bottom: 15px;
+    }
+
+    .company-name {
+        font-size: 26px;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+
+    .company-details {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .document-title-section {
+        text-align: right;
+    }
+
+    .document-title-section h1 {
+        font-size: 30px;
+        margin: 0;
+        color: black;
+        font-weight: 900;
+    }
+
+    .document-meta {
+        margin-top: 20px;
+        font-size: 15px;
+    }
+
+    /* Address Section */
+    .address-section {
+        display: flex;
+        padding-top: 20px;
+    }
+
+    .bill-to {
+        width: 50%;
+        text-align: left;
+    }
+
+    .ship-to {
+        width: 50%;
+        text-align: right;
+    }
+
+    .address-label {
+        font-size: 18px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 5px;
+
+    }
+
+    .address-content {
+        font-size: 14px;
+        color: #444;
+    }
+
+    /* Info Grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 40px;
+        background: #fbfbfb;
+        border-radius: 10px;
+        margin-top: 20px;
+
+    }
+
+    .info-item {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .info-label {
+        font-weight: 700;
+        color: #555;
+        margin-right: 5px;
+    }
+
+    /* Table Styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        color: #2c3e50 !important;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 10px 8px;
+        border: 1px solid #dee2e6;
+        text-align: center;
+    }
+
+    td {
+        padding: 8px;
+        border: 1px solid #dee2e6;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    /* Column Widths */
+    .col-sl {
+        width: 50px;
+    }
+
+    .col-desc {
+        text-align: left;
+    }
+
+    .col-length {
+        width: 80px;
+    }
+
+    .col-qty {
+        width: 90px;
+    }
+
+    .col-del {
+        width: 110px;
+    }
+
+    .col-rate {
+        width: 90px;
+    }
+
+    .col-amount {
+        width: 110px;
+    }
+
+    /* Totals Section */
+    .totals-container {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .total-item {
+        display: flex;
+        justify-content: flex-end;
+        width: 400px;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    .total-label {
+        text-align: right;
+        flex: 1;
+        padding-right: 30px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .total-value {
+        width: 150px;
+        text-align: right;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .grand-total-row {
+        font-size: 20px;
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    /* Signature */
+    .signature-section {
+        margin-top: 100px;
+        font-size: 14px;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .signature-line {
+        border-bottom: 1px solid #000;
+        width: 200px;
+        margin-left: 10px;
+        margin-bottom: 5px;
+    }
+</style>
+
+<body>
+    <div class="print-format">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="company-brand">
+                <div class="company-logo">
+                    <img src="{{ doc.company_logo or 'http://192.168.1.215:8000/files/PSP-New-Logo.jpeg' }}" alt="Logo" style="max-height: 80px; width: auto;">
+                </div>
+                <div class="company-name">{{ doc.company or "Prakash Steel Products Pvt Ltd" }}</div>
+                <div class="company-details">
+                    {% set company = frappe.get_doc("Company", doc.company) %}
+                    {% if company.default_address %}
+                    {% set addr = frappe.get_doc("Address", company.default_address) %}
+                    {{ addr.address_title }}<br>
+                    {{ addr.address_line1 }}<br>
+                    {% if addr.address_line2 %}{{ addr.address_line2 }}<br>{% endif %}
+                    {{ addr.city }}, {{ addr.state }} {{ addr.pincode }}<br>
+                    {{ addr.country }}
+                    {% endif %}<br>
+                    {% if company.gstin %}
+                    <strong>GSTIN:</strong> {{ company.gstin }}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="document-title-section">
+                <h1>Sales Order</h1>
+                <div class="document-meta">
+                    <div><strong>Sales Order #:</strong> {{ doc.name }}</div>
+                    <div><strong>Order Date:</strong> {{ doc.get_formatted("transaction_date") }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Addresses -->
+        <div class="address-section">
+            <div class="bill-to">
+                <div class="address-label">Bill To</div>
+                <div class="address-content">
+                    {% set bill_addr_name = doc.customer_address %}
+                    <!-- Company Name -->
+                    <strong>{{ frappe.db.get_value("Address", bill_addr_name, "address_title") or doc.customer_name
+                        }}</strong><br>
+                    <!-- Billing Address -->
+                    {% if doc.address_display %}
+                    {{ doc.address_display }}
+                    {% elif bill_addr_name %}
+                    {% set addr = frappe.get_doc("Address", bill_addr_name) %}
+                    {{ addr.address_line1 }}<br>
+                    {% if addr.address_line2 %}{{ addr.address_line2 }}<br>{% endif %}
+                    {{ addr.city }}{% if addr.state %}, {{ addr.state }}{% endif %} {{ addr.pincode or "" }}<br>
+                    {{ addr.country }}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="ship-to">
+                <div class="address-label">Ship To</div>
+                <div class="address-content">
+                    {% set ship_addr_name = doc.shipping_address_name or doc.dispatch_address_name %}
+                    <!-- Company Name -->
+                    <strong>{{ frappe.db.get_value("Address", ship_addr_name, "address_title") or doc.customer_name
+                        }}</strong><br>
+                    <!-- Shipping/Dispatch Address -->
+                    {% if doc.shipping_address or doc.dispatch_address %}
+                    {{ doc.shipping_address or doc.dispatch_address }}
+                    {% elif ship_addr_name %}
+                    {% set s_addr = frappe.get_doc("Address", ship_addr_name) %}
+                    {{ s_addr.address_line1 }}<br>
+                    {% if s_addr.address_line2 %}{{ s_addr.address_line2 }}<br>{% endif %}
+                    {{ s_addr.city }}{% if s_addr.state %}, {{ s_addr.state }}{% endif %} {{ s_addr.pincode or "" }}<br>
+                    {{ s_addr.country }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="info-grid">
+            <div class="info-item"><span class="info-label">Lead Time:</span> {{ doc.custom_lead_time or "NA" }}</div>
+            <div class="info-item text-right"><span class="info-label">Loading And Cutting:</span> {{
+                doc.custom_loading_and_cutting or "Include" }}</div>
+            <div class="info-item"><span class="info-label">Special Condition:</span> {{ doc.custom_special_condition or
+                "Normal" }}</div>
+            <div class="info-item text-right"><span class="info-label">Payment Terms:</span> {{
+                doc.payment_terms_template or "30 Days" }}</div>
+            <div class="info-item"><span class="info-label">Sales Partner:</span> {{ doc.sales_partner or "NA" }}</div>
+        </div>
+
+        <!-- Items Table -->
+        <table>
+            <thead>
+                <tr >
+                    <th class="col-sl">Sl no.</th>
+                    <th class="col-desc">Item & Description</th>
+                    <th class="col-length">Length</th>
+                    <th class="col-qty">Qty (Kg)</th>
+                    <th class="col-del">Delivered Quantity</th>
+                    <th class="col-rate">Rate</th>
+                    <th class="col-amount">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in doc.items %}
+                <tr>
+                    <td class="text-center">{{ item.idx }}</td>
+                    <td class="text-left">
+                        <strong>{{ item.item_name }}</strong>
+                        {% if item.description and item.description != item.item_name %}
+                        <div style="font-size: 11px; color: #666;">{{ item.description }}</div>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">{{ item.length or "" }}</td>
+                    <td class="text-right">{{ item.get_formatted("qty") }}</td>
+                    <td class="text-right">{{ item.get_formatted("delivered_qty") or "0.0" }}</td>
+                    <td class="text-right">{{ item.get_formatted("rate") }}</td>
+                    <td class="text-right">{{ item.get_formatted("amount") }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Totals Section -->
+        <div class="totals-container">
+            <div class="total-item">
+                <div class="total-label">Total Quantity:</div>
+                <div class="total-value">{{ doc.get_formatted("total_qty") }}</div>
+            </div>
+            <div class="total-item">
+                <div class="total-label">Sub Total:</div>
+                <div class="total-value">{{ doc.get_formatted("total") }}</div>
+            </div>
+
+            {% for tax in doc.taxes %}
+            {% if tax.tax_amount %}
+            <div class="total-item">
+                <div class="total-label">{{ tax.description }}:</div>
+                <div class="total-value">{{ tax.get_formatted("tax_amount") }}</div>
+            </div>
+            {% endif %}
+            {% endfor %}
+
+            <div class="total-item grand-total-row">
+                <div class="total-label"><strong>Grand Total:</strong></div>
+                <div class="total-value">{{ doc.get_formatted("grand_total") }}</div>
+            </div>
+        </div>
+
+        <!-- Footer / Signature -->
+        <div class="signature-section">
+            Authorized Signature: <div class="signature-line"></div>
+        </div>
+    </div>
+</body>
+
+</html>
